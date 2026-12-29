@@ -1,0 +1,29 @@
+Soft bypass embedded in Monite OB56 (MONALISA)
+
+ADDED
+- RequireESP/SoftBypass.mm  (constructor)
+- RequireESP/SoftBypass.h   (SoftClamp*)
+- fishhook/fishhook.c + fishhook.h
+- Makefile includes SoftBypass + fishhook
+- ESP.plist: freefireth + freefiremax
+
+HOOKS (soft only)
+access  → hide JB paths
+ptrace  → DENY_ATTACH soft
+sysctl  → pass-through
+getenv  → hide DYLD_INSERT_LIBRARIES
+SSL_get_verify_result → 0
+dyld path scrub for FFPanel5656 / monite / substrate
+
+NOT HOOKED (on purpose)
+send / recv / exit — would break game or flag
+
+SOFT CLAMPS (call from aim/recoil if you wire them)
+SoftClampRecoil  0.30–0.85 + jitter
+SoftClampSpeed   ≤ 1.18
+SoftClampAimFov  ≤ 90
+SoftClampAimSmooth ≥ 3.5
+
+LIMIT
+Client probes only. Garena server behavior / reports / blacklist
+cannot be cleared from a dylib. Soft play reduces risk; 0 ban is false.
